@@ -1,0 +1,22 @@
+{
+  "name": "bruma-cafe",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node verify.cjs",
+    "build": "node build.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource/fraunces": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  }
+}
+
