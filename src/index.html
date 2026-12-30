@@ -1,7 +1,7 @@
 <!doctype html><html lang="es-CR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bruma — Café de Costa Rica</title>
 <style>
 @font-face{font-family:DM;src:url(@sans)}@font-face{font-family:F;src:url(@serif)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;--ink:#651d10;--bg:#f9b182;color:var(--ink);font:500 16px DM;background:#fff6e6}button,a{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0;text-decoration:none;touch-action:manipulation}button:hover,a:hover{opacity:.78}button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;--ink:#651d10;--bg:#f9b182;color:var(--ink);font:500 16px DM;background:#fff6e6}button,a{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0;text-decoration:none;touch-action:manipulation}button:hover,a:hover{opacity:.78}button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #cafe{height:100svh;min-height:620px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#fff2d5 0%,#fff1d973 46%,transparent 88%),var(--bg);transition:background-color .28s,color .25s}
 header,nav,.cart,.buy,.selector,.row,footer,.line{display:flex;align-items:center;justify-content:space-between}
 header{position:absolute;z-index:5;top:0;width:100%;padding:3.4vh 5vw;font-size:15px;font-weight:700}
@@ -22,9 +22,21 @@ small{font-size:14px}.selector{gap:clamp(8px,1vw,20px)}
 .pick{width:clamp(60px,5.5vw,96px);height:auto;aspect-ratio:1;background:#fff6e878;border:2px solid transparent;transition:.2s}
 .pick img{width:39%;transform:rotate(9deg);filter:drop-shadow(1px 3px 2px #3513054d)}.pick[aria-pressed=true]{border-color:currentColor;background:#fff7e4;transform:translateY(-6px)}.pick:hover{scale:1.09}
 .buy{justify-self:end;border-radius:50px;color:#fff8e8;background:var(--ink);padding:19px 25px;font-weight:700;transition:transform .25s}.buy:hover{transform:translateY(-3px)}.buy b{border-left:1px solid #ffffff60;padding-left:13px}
-#origen{position:relative;overflow:hidden;min-height:82svh;display:flex;align-items:end;padding:8vw;color:#fff8e6;background:#27150e;isolation:isolate}
-#farm{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover;z-index:-2}
-#origen:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,#160c05ed);z-index:-1}
+
+#origen{position:relative;color:#fff8e6;background:#302112}
+.valley{position:relative;height:100svh;min-height:410px;overflow:hidden;isolation:isolate}
+.walk{height:250svh;min-height:980px}
+.walk .valley{position:sticky;top:0}
+#farm,.valley canvas,.valley:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.valley:after{content:"";z-index:-1;background:linear-gradient(#23130885,transparent 20%,transparent 48%,#160c05e6)}
+.topline{padding:4vh 5vw;display:flex;align-items:center;justify-content:space-between}
+.topline a:last-child{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.story{position:absolute;inset:0 6% 10%;pointer-events:none}
+.story article{position:absolute;bottom:0;left:0;visibility:hidden}
+.story article:last-child{visibility:visible}
+.story a{pointer-events:auto}.story p{font-size:clamp(16px,1.45vw,22px);max-width:40ch;margin:12px 0}
+.route{display:none;position:absolute;bottom:5%;left:6%;width:88%;background:#fff6;height:2px}
+.walk .route{display:block}.route span{display:block;background:#ffedc1;height:100%;transform-origin:left}
 h2{font:clamp(44px,6vw,108px)/1 F;letter-spacing:-.05em}p{line-height:1.6;max-width:52ch;margin:20px 0}
 #guia{padding:8vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
 details{padding:20px 0;border-bottom:1px solid}summary{cursor:pointer;font-weight:800;font-size:20px}footer{padding:28px 5%;border-top:1px solid}
@@ -46,13 +58,19 @@ header{padding:22px 5%}nav{position:static;transform:none;font-size:13px;gap:16p
 @media(min-width:801px) and (max-height:745px){#spin{bottom:-4%;left:68%}}
 </style>
 <body><main><section id="cafe">
-<header><a class="logo" href="#cafe">Bruma</a><nav><a href="#cafe">Cafés</a><a href="#origen">Origen</a><a href="#guia">Preparación</a></nav>
+<header><a class="logo" href="#cafe">Bruma</a><nav><a href="#cafe">Cafés</a><a href="#origen">La finca</a><a href="#guia">Preparación</a></nav>
 <button class="cart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg><em style="font-style:normal">Carrito</em><span id="count">0</span></button></header>
 <div class="stage"><button id="spin"><svg viewBox="0 0 24 24"><path d="M8 7C-3 9 1 17 12 17S27 9 16 7M9 14l4 3-4 3"/></svg>Ver reverso</button><h1 aria-live="polite"></h1><div id="pack"><img id="bag" alt=""></div></div>
 <div class="base"><div id="profile"><div class="label">Notas de cata</div><div id="notes"></div><small id="roast"></small></div>
 <div class="selector" role="group" aria-label="Elegí tu café"><button class="circle" id="prev" aria-label="Café anterior"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="circle" id="next" aria-label="Café siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
 <button class="buy" id="add"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg>Agregar al carrito <b id="price"></b></button></div></section>
-<section id="origen"><img id="farm" alt="Cafetal entre montañas al amanecer"><div><h2>Café de Costa Rica</h2><p>En Bruma reunimos tres orígenes en grano. Probá el dulzor de Tarrazú, la acidez de Naranjo y el cuerpo del Valle Central. Preparalos con la misma receta para descubrir qué cambia en cada taza.</p><a href="#cafe"><u>Elegir mi café</u></a></div></section>
+<section id="origen" aria-label="Recorrido por la finca">
+<div class="valley"><img id="farm" alt="Cafetal entre montañas al amanecer">
+<div class="topline"><a class="logo" href="#cafe">Bruma</a><a href="#guia">Ir a la preparación <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+<div class="story"><article><h2>Entre cafetos</h2><p>Seguí el sendero hasta el mirador.</p></article>
+<article><h2>La cosecha</h2><p>Entre las hojas, las cerezas rojas marcan el momento de recoger el café.</p></article>
+<article><h2>Café de Costa Rica</h2><p>De estas montañas a tu taza. Elegí un origen o seguí bajando para preparar tu café.</p><a href="#cafe"><u>Elegir mi café</u></a></article></div>
+<div class="route"><span></span></div></div></section>
 <section id="guia"><div><h2>El ritual<br>del chorreador</h2><p>Para una taza, usá 15 g de café y 250 ml de agua.</p></div><div>
 <details open><summary>Prepará el filtro</summary><p>Enjuagá la bolsa de tela con agua caliente, descartá esa agua y colocá una taza limpia debajo del chorreador.</p></details>
 <details><summary>Molé el café</summary><p>Buscá una molienda media, similar a la arena. Colocá los 15 g en el filtro y nivelá la superficie.</p></details>

@@ -95,7 +95,7 @@ export async function mount(stage,images,products,bits,motion,getCurrent){
  function size(){
   width=stage.clientWidth;height=stage.clientHeight;mobile=innerWidth<=800
   worldH=2*Math.tan(PI/20)*9;worldW=worldH*width/height/1.44
-  ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(1650000/(width*height*1.44)))
+  ratio=Math.min(devicePixelRatio,1.4,Math.sqrt(990000/(width*height*1.44)))
   renderer.setPixelRatio(ratio);renderer.setSize(width,height*1.44,false)
   camera.aspect=width/(height*1.44);camera.updateProjectionMatrix()
   pack.scale.setScalar((mobile?.84:1)*worldH/3.12)
@@ -114,7 +114,7 @@ export async function mount(stage,images,products,bits,motion,getCurrent){
   let i=getCurrent()
   if(i!==selected){selected=i;pack.children.forEach((m,k)=>m.material=faces[i][Math.min(k,2)])}
   let scroll=motion?Math.min(1,scrollY/innerHeight):0
-  pack.rotation.set(-.055+ry*.21,turn-.16+rx*.48+slide*1.18+scroll*2.2,[-.15,.14,-.10][i]+sin(t*1.55)*.026-slide*.26)
+  pack.rotation.set(-.055+ry*.21,turn-.16+rx*.48+slide*1.18+scroll*1.3,[-.15,.14,-.10][i]+sin(t*1.55)*.026-slide*.26)
   pack.position.set(slide*.72,(mobile?-.119:0)*worldH+.033*sin(t*2.25),-.24-abs(slide)*1.4)
   decor.forEach((m,k)=>{
    const [id,x,y,w,r]=bits[k],mult=mobile?1.35:1
@@ -125,7 +125,7 @@ export async function mount(stage,images,products,bits,motion,getCurrent){
    m.rotation.set(.16*sin(t+k),id===5?.35:.55*sin(.85*t+k),-r*PI/180+.26*sin(t*.8+k)+slide)
   })
   renderer.render(scene,camera)
-  if(motion)refresh()
+  if(motion && scrollY < height*1.12)refresh()
  }
  function change(d){phase=motion?1:0;dir=d;target=turn=0;label();refresh()}
  const handle=document.querySelector('#pack')
@@ -138,6 +138,7 @@ export async function mount(stage,images,products,bits,motion,getCurrent){
  stage.onpointerleave=()=>{mx=my=0}
  canvas.onwebglcontextlost=()=>{stopped=true;stage.classList.remove('ready');canvas.remove()}
  size();cancelAnimationFrame(raf);render(performance.now());stage.append(canvas);stage.classList.add('ready')
+ window.addEventListener('scroll',()=>{if(motion&&scrollY<height*1.12)refresh()},{passive:true})
  new ResizeObserver(size).observe(stage)
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)refresh()}).observe(stage)
  return change

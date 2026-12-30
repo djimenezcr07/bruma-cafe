@@ -10,6 +10,10 @@ let pic=i===7?sharp('farm.png'):i<3?sharp('bags.png').extract({left:512*i,top:0,
 let out=await pic.resize({width:i<3?512:i==7?1600:i===6?550:300}).webp({quality:i<3?93:84}).toBuffer()
 src.push('data:image/webp;base64,'+out.toString('base64'))
 }
+for(const [file,width] of [['shrub.png',768],['vista.png',1920]]){
+ const out=await sharp(file).resize({width}).webp({quality:88}).toBuffer()
+ src.push('data:image/webp;base64,'+out.toString('base64'))
+}
 let js=require('esbuild').buildSync({entryPoints:['app.js'],bundle:true,write:false,minify:true,format:'iife'}).outputFiles[0].text.replace('ASSETS',JSON.stringify(src))
 page=page.replace('/*gsap*/',()=>fs.readFileSync('node_modules/gsap/dist/gsap.min.js','utf8')).replace('/*app*/',()=>js)
 let licenses=['@fontsource-variable/dm-sans','@fontsource/fraunces'].map(p=>fs.readFileSync('node_modules/'+p+'/LICENSE','utf8'))

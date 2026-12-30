@@ -1,3 +1,4 @@
+import {tour} from './tour.js'
 import {mount} from './scene.js'
 let change3D
 const $=s=>document.querySelector(s), pics=ASSETS
@@ -48,10 +49,7 @@ $('.stage').onpointerup=e=>{if(e.target.closest('button'))return;if(e.target.clo
 if(motion){
 gsap.to('#pack',{y:-10,repeat:-1,yoyo:true,duration:2.2,ease:'sine.inOut'})
 $('#cafe').onpointermove=e=>{if(!change3D&&e.pointerType==='mouse')gsap.to('#pack',{rotationY:(e.clientX/innerWidth-.5)*25,rotationX:(.5-e.clientY/innerHeight)*16,transformPerspective:800,duration:.18,overwrite:'auto'})}
-onscroll=()=>{let t=Math.min(scrollY/innerHeight,1)
-gsap.set('.stage',{yPercent:t*23,scale:1-.18*t,rotation:t*-9})
-gsap.set('#farm',{yPercent:10*(t-1),scale:1.15-.15*t})}
-onscroll()}
+}
 const modal=$('dialog')
 function save(){try{localStorage.bruma1=JSON.stringify(cart)}catch{}
 $('#count').textContent=cart.reduce((a,b)=>a+b,0)}
@@ -73,3 +71,5 @@ if(btn.dataset.id){cart[btn.dataset.id]+=Number(btn.dataset.n);save();draw();($(
 
 
 mount($('.stage'),pics,products,bits,motion,()=>current).then(fn=>{change3D=fn;if(fn){gsap.killTweensOf('.deco img');gsap.killTweensOf('#pack');gsap.set('#pack',{clearProps:'transform'})}}).catch(console.warn)
+
+if(motion)tour(pics).catch(console.warn)
